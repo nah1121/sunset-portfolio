@@ -164,7 +164,7 @@
       $('ws-prev').disabled = idx === 0; $('ws-next').disabled = idx === 99;
     }
   }
-  function goStop(i) { window.scrollTo({ top: i >= SEG ? S.walkTop + S.walkLen * (W1 + 0.05) : stopScrollY(clamp(i, 0, SEG - 1)), behavior: 'smooth' }); }
+  function goStop(i) { window.Glide.to(i >= SEG ? S.walkTop + S.walkLen * (W1 + 0.05) : stopScrollY(clamp(i, 0, SEG - 1))); }
   $('ws-prev').addEventListener('click', function () { goStop(activeStop === 99 ? SEG - 1 : activeStop - 1); });
   $('ws-next').addEventListener('click', function () { goStop(activeStop + 1); });
   (function () {                                          // take hold of the aircraft

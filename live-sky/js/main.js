@@ -228,7 +228,7 @@
   }
   rail.addEventListener('click', function (e) {
     var a = e.target.closest('.tick'); if (!a) return;
-    e.preventDefault(); scrollTo({ top: +a.getAttribute('data-s'), behavior: 'smooth' });
+    e.preventDefault(); Glide.to(+a.getAttribute('data-s'));
   });
 
   // ---------- frame loop ----------
@@ -365,7 +365,7 @@
       lamps: walk.lamps.map(function (l) { return [l.x, l.z, l.on()]; }), t: now / 1000
     };
   }
-  function goWalk(q) { scrollTo({ top: runTop + runH * q, behavior: 'smooth' }); }
+  function goWalk(q) { Glide.to(runTop + runH * q); }
   function walkFrame(now, dt, top, p, lite, sunX, hyN, moving) {
     nearA10 = E.smooth(H * 0.9, H * 0.45, top) * E.smooth(-runH - H * 0.9, -runH - H * 0.5, top); // the lights in the near ground go out where the aircraft will stand
     var here = top < H * 0.72 && top + runH > -H * 0.8, pin = top <= 3 && top >= -runH - H * 0.06;
