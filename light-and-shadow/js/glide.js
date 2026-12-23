@@ -20,7 +20,7 @@
     goal = clamp(y); soft = softness; going = true;
   }
   // links, Home and End: the further the trip, the gentler the ride
-  function travel(y) { aim(y, TRAVEL + Math.min(0.5, Math.abs(clamp(y) - window.scrollY) / window.innerHeight * 0.06)); }
+  function travel(y) { aim(y, TRAVEL + Math.min(0.2, Math.abs(clamp(y) - window.scrollY) / window.innerHeight * 0.06)); }
   function push(d, softness) {
     var from = going ? goal : window.scrollY;
     // turning round answers at once instead of finishing the old way first
