@@ -9,9 +9,16 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function sstep(a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }
   function lerp(a, b, t) { return a + (b - a) * t; }
-  function along(A, y) {                                  // eased interpolation through [y, value] pairs
+  // eased interpolation through [y, value] pairs. A pair may carry a third number, the speed to pass it at,
+  // so a movement can slow down there without stopping (stopping makes scrolling feel dead)
+  function along(A, y) {
     if (y <= A[0][0]) return A[0][1];
-    for (var i = 1; i < A.length; i++) if (y <= A[i][0]) return lerp(A[i - 1][1], A[i][1], sstep(A[i - 1][0], A[i][0], y));
+    for (var i = 1; i < A.length; i++) if (y <= A[i][0]) {
+      var a = A[i - 1], b = A[i], L = b[0] - a[0];
+      if (a.length < 3 || b.length < 3) return lerp(a[1], b[1], sstep(a[0], b[0], y));
+      var t = (y - a[0]) / L, u = 1 - t;
+      return a[1] * (1 + 2 * t) * u * u + a[2] * L * t * u * u + b[1] * t * t * (3 - 2 * t) - b[2] * L * t * t * u;
+    }
     return A[A.length - 1][1];
   }
 
@@ -90,7 +97,8 @@
     S.nightTop = ni.offsetTop; S.nightLen = ni.offsetHeight - vh; S.nightEnd = S.nightTop + S.nightLen;
     S.closeTop = cl.offsetTop; S.docMax = Math.max(1, root.scrollHeight - vh);
     S.eMax = Math.min(0.78 - (1 - A.hero), S.eO + (phone ? 0.17 : 0.215));
-    S.eA = [[0, S.eMax], [H * 0.36, S.eO + 0.003], [H * 0.56, S.eO - 0.003], [H * 0.82, -S.rV - 0.012], [H * 1.05, -0.09],
+    var d1 = (S.eMax - S.eO) / (H * 0.44), d2 = (S.eO + S.rV + 0.012) / (H * 0.38);      // average fall before and after the "o"
+    S.eA = [[0, S.eMax, -d1 * 1.35], [H * 0.44, S.eO, -d2 * 0.42], [H * 0.82, -S.rV - 0.012, -d2 * 0.9], [H * 1.05, -0.09],
       [S.walkTop - vh * 0.4, -0.165], [S.walkTop + S.walkLen * 0.45, -0.225], [S.walkEnd, -0.31], [S.nightTop, -0.45], [S.nightEnd, -0.58], [S.docMax, -0.5]];
     S.hzA = [[H * 0.86, A.hero], [H * 1.0 + vh * 0.25, A.read], [S.walkTop - vh * 0.42, A.read], [S.walkTop - vh * 0.02, A.walk], [S.walkEnd + vh * 0.1, A.walk], [S.nightTop - vh * 0.05, A.night], [S.nightEnd, A.night], [S.docMax - vh * 0.05, A.end]];
     S.dawnX = vw * (phone ? 0.76 : 0.755);

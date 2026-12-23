@@ -98,7 +98,7 @@ section, [data-quiet] { position: relative; }
 .open-line { margin: .55em 0 0; max-width: 36em; font-size: clamp(14px, 1.1vw, 17px); line-height: 1.55; color: var(--ink2); }
 
 /* ---------- thesis: sticky while the sun goes down ---------- */
-.thesis { height: 300vh; }
+.thesis { height: 300vh; margin-top: -45vh; }  /* starts while the name is still leaving, so scrolling never meets an empty stretch */
 .stick { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .thesis-in { position: absolute; left: var(--pad); top: 14vh; width: min(50vw, 760px); }
 .thesis-h { margin: 0 0 0 -.05em; font-weight: 300; font-stretch: 125%; font-size: clamp(52px, 8.4vw, 146px); line-height: .9; letter-spacing: -.05em; text-shadow: var(--shade); }

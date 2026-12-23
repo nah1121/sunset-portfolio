@@ -20,7 +20,7 @@
   /* anchors: when this point of a section is mid-screen, the sun is at el */
   var ANCH = [
     { sel: '#open', at: 'top', el: GOLD },
-    { sel: '#thesis', at: 0.2, el: 1.75 },
+    { sel: '#thesis', at: 0.2, el: 1.45 },
     { sel: '#thesis', at: 0.5, el: 0.35 },
     { sel: '#thesis', at: 0.62, el: -0.9 },
     { sel: '#thesis', at: 0.85, el: -2.2 },
