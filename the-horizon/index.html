@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahom Yeshitla</title>
+<meta name="description" content="Nahom Yeshitla studies aircraft maintenance engineering in Addis Ababa. He is modelling a full-scale A-10C in CATIA and builds desktop agents that look before they act.">
+<meta name="theme-color" content="#1b2c52">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tier.js"></script>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nahom Yeshitla: The Horizon">
+<meta property="og:description" content="The sun sets inside his name. Scroll, or pull it down yourself.">
+<meta property="og:url" content="https://nah1121.github.io/sunset-portfolio/the-horizon/">
+<meta property="og:image" content="https://nah1121.github.io/sunset-portfolio/img/the-horizon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- The sky: behind everything. CSS layers always exist; the full tier paints a WebGL canvas over them. -->
+<div class="sky" id="sky" aria-hidden="true">
+  <div class="sky-css" id="sky-css"></div>
+  <div class="stars-css" id="stars-css"></div>
+  <div class="sun" id="sun"><i class="sun-halo"></i><i class="sun-disc gold"></i><i class="sun-disc red"></i></div>
+</div>
+
+<!-- Below the line: wet ground that holds the sky. It sits in front of the page, so everything rises out of the horizon. -->
+<div class="sea" id="sea" aria-hidden="true">
+  <div class="sea-css" id="sea-css"></div>
+  <svg class="skyline-mirror" id="skyline-mirror" preserveAspectRatio="none"></svg>
+  <div class="refl" id="refl"></div>
+  <svg class="name-shadow" id="shadow-svg"></svg>
+</div>
+
+<svg class="skyline" id="skyline" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+<div class="veil" aria-hidden="true"></div>
+<div class="horizon" id="horizon" aria-hidden="true"><i class="hz-glow"></i><i class="hz-line"></i><i class="hz-flash"></i><i class="hz-glint" id="hz-glint"></i></div>
+
+<header class="top">
+  <a class="mark" href="#top">Nahom Yeshitla</a>
+  <p class="clock">Addis Ababa <span id="clock-time"></span></p>
+</header>
+
+<main id="top">
+
+  <section class="hero" id="hero">
+    <div class="hero-pin">
+      <h1 class="name"><span class="name-text">Nahom</span><svg class="name-svg" id="name-svg" aria-hidden="true"></svg></h1>
+      <i class="bloom" id="bloom" aria-hidden="true"></i>
+    </div>
+    <div class="ground-copy" id="ground-copy">
+      <p class="gc-who">He studies aircraft maintenance engineering in Addis Ababa, is modelling an A-10C at full scale, and writes agents that look before they act.</p>
+      <p class="gc-sun" id="gc-sun">The sun sets over Addis Ababa every evening, a little after six.</p>
+      <p class="gc-hint"><i></i>Scroll, or pull the sun down</p>
+    </div>
+  </section>
+
+  <section class="thesis" id="thesis" aria-labelledby="thesis-h">
+    <h2 id="thesis-h" class="thesis-h">
+      <span class="rise t-look">Look,</span>
+      <span class="rise t-act">then act.</span>
+    </h2>
+    <div class="thesis-body">
+      <div class="q lede"><p class="soft">Before anyone touches an aircraft, someone walks round it and looks. Nahom Yeshitla builds everything that way.</p></div>
+      <div class="q pair">
+        <p class="soft"><b>OpenClaw and Hermes</b> are desktop agents he writes in Python. They take a screenshot, work out what is on the screen, decide, act, and then look again to see what changed.</p>
+        <p class="soft"><b>His A-10C</b> is a full-scale model in CATIA, built one component at a time to understand its structure, its geometry and how its systems fit together.</p>
+      </div>
+    </div>
+    <p class="thesis-again rise" id="again">Then look again.</p>
+  </section>
+
+  <section class="walk" id="walk" aria-labelledby="walk-h">
+    <div class="walk-stage" id="walk-stage">
+      <div class="plane" id="plane" role="img" aria-label="An A-10C on wet ground at dusk. It is put together one component at a time as you walk round it: the nose and gun, the wings, the engines, the tail, the cockpit."></div>
+      <div class="walk-copy q">
+        <h2 id="walk-h">Walk round the <span>A-10C</span></h2>
+        <p>Nahom is building it at full scale in CATIA, one component at a time. This is a sketch of it, lofted in code. Scroll to walk round, or take hold of the aircraft and turn it.</p>
+      </div>
+      <div class="walk-stop" aria-live="polite">
+        <p class="ws-name" id="ws-name">Nose</p>
+        <p class="ws-text" id="ws-text"></p>
+      </div>
+      <div class="ws-nav">
+        <button type="button" id="ws-prev" aria-label="Previous stop">&larr;</button>
+        <button type="button" id="ws-next" aria-label="Next stop">&rarr;</button>
+      </div>
+      <div class="walk-map" id="walk-map"></div>
+    </div>
+  </section>
+
+  <section class="night" id="night" aria-labelledby="night-h">
+    <div class="night-stage" id="night-stage">
+      <div class="night-head q">
+        <h2 id="night-h" class="rise">The stars were there all day.</h2>
+        <p class="soft">Orion climbs almost straight over Addis Ababa. Each of its seven bright stars stands for something Nahom brings with him.</p>
+      </div>
+      <div class="orion" id="orion"></div>
+      <ol class="facts q" id="facts">
+        <li data-star="Rigel"><b>Semifinalist in the Ethiopian Math Olympiad</b> <span>2021.</span></li>
+        <li data-star="Saiph"><b>Ran a print business at school for four years</b></li>
+        <li data-star="Alnitak"><b>Years of VEX robots and Arduino</b> <span>Motors, sensors, wiring and code.</span></li>
+        <li data-star="Alnilam"><b>Second at the Africa Robotics Championship</b> <span>2023, as vice leader of the VEX team.</span></li>
+        <li data-star="Mintaka"><b>Three years of writing Python</b> <span>HTML, CSS, JavaScript and PHP as well.</span></li>
+        <li data-star="Bellatrix"><b>Two languages, and a third on the way</b> <span>Amharic from birth, English at C2, and now Arabic.</span></li>
+        <li data-star="Betelgeuse"><b>Studying aircraft maintenance engineering</b> <span>At Ethiopian Aviation University, since November 2024.</span></li>
+        <li class="next"><b>The light that moves is a satellite</b> <span>Spacecraft systems, orbital mechanics and where AI fits into aerospace are what he is looking at next.</span></li>
+      </ol>
+      <i class="satellite" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section class="close" id="close" aria-labelledby="close-h">
+    <p class="close-sun soft" id="close-sun">In Addis Ababa the sun comes up again a little after half past six.</p>
+    <h2 id="close-h" class="rise">Write to Nahom.</h2>
+    <p class="close-mail rise quiet"><a href="mailto:nahom.yesh@gmail.com">nahom.yesh@gmail.com</a></p>
+    <p class="close-more soft quiet"><a href="https://github.com/nah1121">github.com/nah1121</a> <span>He speaks Amharic and English, and is learning Arabic.</span></p>
+  </section>
+
+</main>
+
+<footer class="foot" id="foot">
+  <p>This sky is drawn in code, a sunset at a time.</p>
+  <button type="button" id="tier-toggle">Lighter sky</button>
+</footer>
+
+<i class="sun-grab" id="sun-grab" aria-hidden="true"></i>
+
+<script src="js/sky.js" defer></script>
+<script src="js/name.js" defer></script>
+<script src="js/a10.js" defer></script>
+<script src="js/plane.js" defer></script>
+<script src="js/night.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>

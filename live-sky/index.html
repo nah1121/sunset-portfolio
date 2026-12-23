@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-tier="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahom Yeshitla · an evening over Addis Ababa</title>
+<meta name="description" content="Nahom Yeshitla studies aircraft maintenance engineering in Addis Ababa, models an A-10C in CATIA and builds desktop AI agents in Python. Look, then act.">
+<meta name="theme-color" content="#2f5f9c">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/main.css">
+<script src="js/tier.js"></script>
+<script src="js/model.js" defer></script>
+<script src="js/perf.js" defer></script>
+<script src="js/sky-gl.js" defer></script>
+<script src="js/sky-lite.js" defer></script>
+<script src="js/land.js" defer></script>
+<script src="js/walkround.js" defer></script>
+<script src="js/a10-gl.js" defer></script>
+<script src="js/agent.js" defer></script>
+<script src="js/main.js" defer></script>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nahom Yeshitla: Live sky">
+<meta property="og:description" content="One real evening over Addis Ababa. Scroll, and the sun goes down.">
+<meta property="og:url" content="https://nah1121.github.io/sunset-portfolio/live-sky/">
+<meta property="og:image" content="https://nah1121.github.io/sunset-portfolio/img/live-sky.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="sky-lite" id="sky-lite"><canvas id="lite-base"></canvas><div class="sun-lite"></div><canvas id="lite-clouds"></canvas></div>
+  <div id="gl-slot"></div>
+  <div class="land" id="land"><canvas id="land-c"></canvas></div>
+  <canvas id="fx"></canvas>
+  <div id="a10-slot"></div>
+</div>
+<div class="bloom" id="bloom" aria-hidden="true"></div>
+
+<header class="bar">
+  <a class="bar-name" href="#open">Nahom Yeshitla</a>
+  <p class="bar-clock"><span class="where">Addis Ababa</span> <time id="clock">--:--</time> <span class="el" id="sunel" title="Sun elevation"></span></p>
+</header>
+
+<nav class="rail" id="rail" aria-label="This evening, as a timeline">
+  <div class="rail-line"></div>
+  <div class="rail-sun" id="rail-sun"></div>
+  <div id="rail-ticks"></div>
+</nav>
+
+<main>
+  <section id="open" class="open">
+    <p class="now-line" id="now-line">Where the sun is over Addis Ababa, right now.</p>
+    <div class="open-foot">
+      <h1 class="open-name">Nahom Yeshitla</h1>
+      <p class="open-line">Aircraft maintenance engineering student in Addis Ababa. He builds aircraft in CAD and agents in Python, and he loves a good sunset.</p>
+    </div>
+  </section>
+
+  <section id="thesis" class="thesis" aria-label="How he works">
+    <div class="stick">
+      <div class="thesis-in" data-quiet="1" data-q=".03">
+        <h2 class="thesis-h"><span class="w w1" data-fade>Look,</span> <span class="w w2" data-fade>then act.</span></h2>
+        <p class="again w w3" data-fade>Then look again.</p>
+        <div class="thesis-body">
+          <p class="w w4" data-fade>A technician walks all the way round an aircraft before touching it. Nahom’s agents take a screenshot and read it before they click anything, and after they act they look again.</p>
+          <p class="w w5" data-fade>People who love sunsets have the same habit. The sun goes down, most people leave, and the best colour comes in the minutes after.</p>
+        </div>
+      </div>
+      <p class="flash" id="flash" role="status">That was the green flash. Most people miss it.</p>
+    </div>
+  </section>
+
+  <section id="record" class="record" aria-label="Things he made work">
+    <div class="made made-a">
+      <div class="made-in" data-quiet="1">
+        <h2 class="made-h" data-fade>A robot that took second place in Africa.</h2>
+        <p class="made-t" data-fade>Africa Robotics Championship, 2023. Nahom was vice leader of the VEX team. Two years earlier he had reached the semifinals of the Ethiopian Mathematics Olympiad.</p>
+        <p class="made-l" data-fade><time data-lt></time> The sun has gone and the clouds are at their reddest.</p>
+      </div>
+    </div>
+    <div class="made made-b">
+      <div class="made-in" data-quiet="1">
+        <h2 class="made-h" data-fade>A school print business, kept running for four years.</h2>
+        <p class="made-t" data-fade>Nahom ran it alongside years of VEX, Arduino and Python.</p>
+        <p class="made-l" data-fade><time data-lt></time> The first lights come on in the city.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="walk" class="walk">
+    <div class="walk-intro">
+      <div class="made-in" data-quiet="1">
+        <h2 class="made-h" data-fade>And now an aircraft, one part at a time.</h2>
+        <p class="made-t" data-fade>Since November 2024 Nahom has studied Aircraft Maintenance Engineering at Ethiopian Aviation University. In CATIA he is building a full-scale A-10C Thunderbolt II, component by component, to understand how its structure, geometry and systems fit together.</p>
+        <p class="made-t" data-fade>Before touching an aircraft, walk round it. From the nose, clockwise.</p>
+        <p class="made-n" data-fade>The aircraft here is a simplified model drawn in code for this page. It is not his CATIA file.</p>
+      </div>
+    </div>
+    <div class="walk-run" id="walk-run">
+      <div class="walk-stage" id="walk-stage">
+        <div class="station pin" data-quiet="1" data-pin aria-live="polite">
+          <p class="st-name" id="st-name">Nose</p>
+          <p class="st-text" id="st-text"></p>
+        </div>
+        <figure class="walk-fig pin"><svg id="a10" role="img" aria-label="Plan view of a simplified A-10C with the walk-round path around it"></svg></figure>
+        <div class="walk-ctl pin">
+          <div class="ctl-row"><button type="button" id="st-prev">Back</button><button type="button" id="st-next">Next station</button></div>
+          <p class="st-count"><span id="st-count"></span><span class="hint">Scroll or drag to walk.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="agents" class="agents">
+    <div class="agents-in" data-quiet="1" data-agent>
+      <h2 class="made-h" data-fade>OpenClaw and Hermes look before they click.</h2>
+      <p class="lede" data-fade>They are two desktop agents Nahom is building in Python. Each takes a screenshot, works out what is on the screen, decides, acts, then takes another screenshot to check that the action did what it should.</p>
+      <p class="lift-line" data-fade><label for="lift">A very small one looks after the words on this page. Drag the sun back up behind them and watch it work.</label></p>
+      <div class="lift" data-fade><input type="range" id="lift" min="0" max="100" step="1" value="0" aria-describedby="agent-note"></div>
+      <ol class="loop" id="loop" data-fade><li>screenshot</li><li>analyze</li><li>decide</li><li>act</li><li>look again</li></ol>
+      <div class="log" id="log" data-fade></div>
+      <p class="small" id="agent-note" data-fade></p>
+    </div>
+  </section>
+
+  <section id="close" class="close">
+    <div class="close-in" data-quiet=".5">
+      <p class="close-h" data-fade>The real sun sets over Addis Ababa <span id="next-day">again tomorrow</span> at <time id="tomorrow">18:08</time>.</p>
+      <p class="close-c" data-fade>That is in <span id="next-in"></span></p>
+      <p class="close-t" data-fade>After that come the stars. Nahom is drawn to spacecraft systems, orbital mechanics and where AI fits into aerospace.</p>
+      <p class="contact" data-fade><a class="mail" href="mailto:nahom.yesh@gmail.com">nahom.yesh@gmail.com</a></p>
+      <p class="contact2" data-fade>Write to him before then, or after. Amharic and English both work, and he is learning Arabic. His code is at <a href="https://github.com/nah1121">github.com/nah1121</a>.</p>
+    </div>
+    <footer class="colophon">
+      <p>The sun follows its real path for 9.03° N, 38.74° E. The clouds and stars are imagined. The sky is <span id="tier-state">rendered live in WebGL</span>, with no libraries. <button type="button" id="tier-btn">Lighter sky</button></p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

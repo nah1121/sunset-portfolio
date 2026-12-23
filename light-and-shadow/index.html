@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en" data-tier="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahom Yeshitla</title>
+<meta name="description" content="Nahom Yeshitla, Addis Ababa. Aircraft maintenance engineering student who builds an A-10C in CATIA and desktop AI agents in Python. He looks, then acts.">
+<meta name="theme-color" content="#24121f">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/tier.js"></script>
+<script src="js/sun.js" defer></script>
+<script src="js/bench.js" defer></script>
+<script src="js/lite.js" defer></script>
+<script src="js/scene.js" defer></script>
+<script src="js/walkround.js" defer></script>
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nahom Yeshitla: Light and shadow">
+<meta property="og:description" content="One low sun lights everything. Move it, and the shadows move too.">
+<meta property="og:url" content="https://nah1121.github.io/sunset-portfolio/light-and-shadow/">
+<meta property="og:image" content="https://nah1121.github.io/sunset-portfolio/img/light-and-shadow.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- The same evening drawn in CSS: shown on the lite tier, and under the canvas until WebGL has its first frame -->
+<div class="stage" aria-hidden="true">
+  <div class="st-sky"></div>
+  <div class="st-star"></div>
+  <div class="st-clouds"></div>
+  <div class="st-sun"></div>
+  <div class="st-hills"></div>
+  <div class="st-ground">
+    <div class="st-path"></div>
+  </div>
+  <div class="st-horizon">
+    <div class="st-name"><span>NAHOM</span></div>
+    <div class="st-card"><span>Look, <br>then act.</span></div>
+  </div>
+  <div class="st-under">
+    <div class="st-name-shadow"><span>NAHOM</span></div>
+    <div class="st-card-light"><span>Look, <br>then act.</span></div>
+  </div>
+  <div class="close-plane" aria-hidden="true"><svg class="obj-sh" viewBox="0 0 1640 460"><use href="#o-plane"/></svg><svg class="obj-me" viewBox="0 0 1640 460"><use href="#o-plane"/></svg></div>
+</div>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf8f"/>
+      <stop offset=".05" stop-color="#7a3c3e"/>
+      <stop offset=".3" stop-color="#2c1520"/>
+      <stop offset="1" stop-color="#160a12"/>
+    </linearGradient>
+    <linearGradient id="pFus" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="334"><stop offset="0" stop-color="#8a4a48"/><stop offset=".34" stop-color="#5a2f3a"/><stop offset=".5" stop-color="#321a28"/><stop offset="1" stop-color="#150a12"/></linearGradient>
+    <linearGradient id="pWing" gradientUnits="userSpaceOnUse" x1="0" y1="218" x2="0" y2="318"><stop offset="0" stop-color="#7a4046"/><stop offset=".22" stop-color="#4a2632"/><stop offset=".6" stop-color="#2a1520"/><stop offset="1" stop-color="#170b13"/></linearGradient>
+    <linearGradient id="pPod" gradientUnits="userSpaceOnUse" x1="0" y1="312" x2="0" y2="368"><stop offset="0" stop-color="#4a2631"/><stop offset="1" stop-color="#150a12"/></linearGradient>
+    <linearGradient id="pNac" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="210"><stop offset="0" stop-color="#8a4a48"/><stop offset=".3" stop-color="#4c2734"/><stop offset="1" stop-color="#170b13"/></linearGradient>
+    <linearGradient id="pFin" gradientUnits="userSpaceOnUse" x1="1380" y1="0" x2="1606" y2="0"><stop offset="0" stop-color="#5a2f3a"/><stop offset="1" stop-color="#24121d"/></linearGradient>
+  </defs>
+  <symbol id="o-arm" viewBox="0 0 220 200">
+    <path fill-rule="evenodd" d="M34 176a24 24 0 1 0 48 0a24 24 0 1 0 -48 0z M50 176a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z"/>
+    <path fill-rule="evenodd" d="M126 176a24 24 0 1 0 48 0a24 24 0 1 0 -48 0z M142 176a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z"/>
+    <path fill-rule="evenodd" d="M36 142h136v20H36z M46 148h9v8h-9z M64 148h9v8h-9z M82 148h9v8h-9z M100 148h9v8h-9z M118 148h9v8h-9z M136 148h9v8h-9z M154 148h9v8h-9z"/>
+    <path fill-rule="evenodd" d="M58 70h20v72H58z M64 82h8v9h-8z M64 99h8v9h-8z M64 116h8v9h-8z"/>
+    <path fill-rule="evenodd" d="M56 66 L150 26 L157 43 L63 83z M84 62.500l8 -3.400l3 7.200l-8 3.400z M102 55l8 -3.400l3 7.200l-8 3.400z M120 47.300l8 -3.400l3 7.200l-8 3.400z"/>
+    <path d="M150 24 L182 12 L202 22 L199 28 L181 21 L158 33z M156 38 L184 42 L200 56 L195 61 L180 50 L152 46z"/>
+    <circle cx="68" cy="73" r="12"/><circle cx="154" cy="35" r="10"/>
+  </symbol>
+  <symbol id="o-paper" viewBox="0 0 220 200">
+    <path d="M28 190h164v10H28z M40 188h12v2H40z M168 188h12v2h-12z M38 164h142v24H38z M44 161h130v3H44z M34 138h142v23H34z M42 111h142v24H42z M50 135h120v3H50z M60 109h12v2H60z M150 109h12v2h-12z M37 86h140v23H37z"/>
+    <path d="M40 81H150C170 80 184 72 194 56L197 58C188 76 174 85 152 85H40z M36 75H132C156 74 172 63 181 42L184 43C177 67 160 79 134 79H36z M44 69H112C134 68 149 55 156 32L159 33C154 60 138 73 114 73H44z"/>
+  </symbol>
+  <symbol id="o-dividers" viewBox="0 0 220 200">
+    <path d="M104 6h12v22h-12z M112 28 L120 34 L154 198 L149 200 L108 44z M108 28 L100 34 L66 198 L71 200 L112 44z"/>
+    <circle cx="110" cy="36" r="13"/>
+    <path fill-rule="evenodd" d="M78 118 Q110 100 142 118 L141 126 Q110 109 79 126z"/>
+  </symbol>
+  <symbol id="o-laptop" viewBox="0 0 220 200">
+    <path d="M34 48q0 -6 6 -6h140q6 0 6 6v132H34z"/>
+    <path d="M12 184h196v8q0 8 -10 8H22q-10 0 -10 -8z M60 180h20v4H60z M140 180h20v4h-20z"/>
+  </symbol>
+  <symbol id="o-books" viewBox="0 0 220 200">
+    <path d="M24 170h160v30H24z M38 139h150v29H38z M30 110h138v27H30z M44 137h10v2H44z M150 137h10v2h-10z M46 168h10v2H46z M160 168h10v2h-10z"/>
+    <path d="M60 108 L84 34 L103 40 L82 108z M112 44h20v66h-20z M136 58h16v52h-16z"/>
+  </symbol>
+  <!-- A-10C, port side, on its gear. 100 units to the metre: 16.26 m long, 4.47 m to the fin tips, 5.4 m wheelbase. -->
+  <symbol id="o-plane" viewBox="0 0 1640 460">
+    <!-- fuselage: drooped nose, flat back, belly rising to the tail -->
+    <path fill="url(#pFus)" fill-rule="evenodd" d="M44 268C46 256 62 247 88 239C132 226 184 216 236 206L262 178C284 152 318 135 356 133C404 131 446 150 492 186L516 194C640 196 900 194 1180 196C1330 199 1480 212 1586 228C1604 232 1612 238 1612 243C1612 249 1602 253 1586 256C1440 280 1240 316 1010 326C840 333 560 334 380 331C260 328 160 322 104 310C66 301 42 286 44 268z M252 203L270 180C280 168 290 159 302 153L306 201z M314 149C330 142 345 139 360 139C392 139 420 149 448 168L478 192C424 198 366 201 318 201z"/>
+    <!-- canopy glass, the seat behind it -->
+    <path fill="#3a1c2c" fill-opacity=".42" d="M252 203L270 180C280 168 290 159 302 153L306 201z M314 149C330 142 345 139 360 139C392 139 420 149 448 168L478 192C424 198 366 201 318 201z"/>
+    <path fill="#150a12" d="M398 200L406 160C408 153 414 150 421 152L430 156C434 158 435 162 434 167L428 200z M322 201c2 -12 12 -17 26 -16l10 16z"/>
+    <!-- the gun: seven barrels under the nose -->
+    <path fill="#1c0e16" d="M0 283h8v-3h9v3h52v26H17v3H8v-3H0z"/>
+    <path fill="none" stroke="#8a4a3c" stroke-width="1.8" d="M0 289h70 M0 296h74 M0 303h70"/>
+    <path fill="#1c0e16" d="M58 276C84 272 120 276 150 288L150 312C120 314 84 314 58 311z"/>
+    <!-- nose gear, set off centre in the real aircraft; raked strut, scissor link, door -->
+    <path fill="#1a0d15" d="M184 318h17l2 92h-14z M203 344l17 18l-15 22l-3 -5l9 -16l-11 -13z M160 318h22l-3 42l-16 -5z"/>
+    <path fill="#1a0d15" fill-rule="evenodd" d="M165 430a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z M186 430a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z"/>
+    <!-- tailplane, edge on -->
+    <path fill="url(#pWing)" d="M1372 226C1386 214 1420 211 1470 212L1580 219V227L1470 236C1420 238 1384 236 1372 226z"/>
+    <!-- wing: low, thick, unswept, rising to a drooped tip -->
+    <path fill="url(#pWing)" d="M606 309C612 294 632 286 652 270L674 243C690 226 730 220 776 221C812 222 842 228 866 238L874 246L936 304C880 318 700 324 606 309z"/>
+    <path fill="none" stroke="#c0705a" stroke-width="2.4" stroke-opacity=".8" d="M672 245C690 226 730 220 776 221C812 222 842 228 868 240"/>
+    <path fill="none" stroke="#7a4048" stroke-width="1.8" d="M672 245C720 258 810 256 872 244 M842 254L890 311 M640 288C720 304 840 302 914 284"/>
+    <!-- pylons -->
+    <path fill="#1d0f18" d="M668 306h74l-8 26h-58z M770 308h70l-10 24h-52z"/>
+    <path fill="none" stroke="#6a3640" stroke-width="1.6" d="M668 306l8 26h58l8 -26 M770 308l8 24h52l10 -24"/>
+    <!-- gear pod: the wheel folds forward and stays half outside -->
+    <path fill="url(#pPod)" d="M526 346C528 328 552 316 596 314L770 316C812 320 846 330 866 342C846 356 806 366 760 368L590 368C552 366 528 360 526 346z"/>
+    <path fill="none" stroke="#7a4048" stroke-width="1.8" d="M600 315C592 332 592 352 600 368 M770 317V367"/>
+    <path fill="#170b13" d="M556 362h62c-6 14 -18 20 -31 20s-25 -6 -31 -20z"/>
+    <!-- main leg, drag brace, wheel -->
+    <path fill="#1a0d15" d="M706 364h20l-2 52h-15z M648 366l12 -3l52 34l-4 9z M730 362h26l-6 34l-16 -4z"/>
+    <path fill="#170b13" fill-rule="evenodd" d="M670 414a46 46 0 1 0 92 0a46 46 0 1 0 -92 0z M707 414a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z"/>
+    <path fill="none" stroke="#5c313a" stroke-width="2" d="M692 414a24 24 0 1 0 48 0a24 24 0 1 0 -48 0z M182 430a13 13 0 1 0 26 0a13 13 0 1 0 -26 0z"/>
+    <!-- engine mount, then the TF34 nacelle, nozzle canted up -->
+    <path fill="#1a0d15" d="M968 188H1196L1232 199H930z"/>
+    <path fill="url(#pNac)" d="M908 82C914 74 926 70 946 68C1000 62 1062 66 1112 76L1204 98L1212 104L1262 116V151L1212 170L1204 178C1160 190 1090 206 1010 209C964 211 926 208 912 200C902 166 900 116 908 82z"/>
+    <path fill="#0d060b" d="M908 82C902 116 902 166 912 200C920 196 924 172 924 140C924 108 918 86 908 82z M1262 116l26 14v8l-26 13z"/>
+    <path fill="none" stroke="#c0705a" stroke-width="2.6" stroke-opacity=".85" d="M912 80C920 73 930 70 946 68C1000 62 1062 66 1112 76L1204 98"/>
+    <path fill="none" stroke="#7a4048" stroke-width="1.8" d="M948 68C938 110 938 166 950 209 M1078 70C1086 110 1086 160 1078 203 M1204 98V178 M1212 104V170"/>
+    <!-- fin: tapered, upright trailing edge, rudder hinge and tab -->
+    <path fill="url(#pFin)" d="M1378 246L1436 38C1442 21 1452 13 1468 13H1578C1588 13 1594 18 1595 28L1606 232C1606 246 1602 254 1592 262L1572 272H1424C1396 268 1376 260 1378 246z"/>
+    <path fill="none" stroke="#7a4048" stroke-width="2" d="M1532 14L1538 60H1524L1536 271 M1572 150L1577 236 M1380 226H1604"/>
+    <path fill="none" stroke="#c0705a" stroke-width="2.4" stroke-opacity=".7" d="M1378 246L1436 38C1442 21 1452 13 1468 13H1578"/>
+    <!-- frames, doors, aerials: small things, all of them where they belong -->
+    <path fill="none" stroke="#5c313a" stroke-width="1.6" d="M150 224C142 250 142 290 152 315 M236 206C228 240 228 300 236 325 M516 194V331 M936 196V327 M1180 197V303 M1330 202V290 M236 262H606 M540 214H900"/>
+    <path fill="#170b13" d="M430 331h34l-6 22h-16z M1010 326h30l-10 18h-12z M566 195l7 -13h9l3 13z"/>
+  </symbol>
+</svg>
+
+<main>
+  <header class="hero">
+    <div class="hero-foot" id="hero-foot">
+      <div class="hero-who">
+        <h1>Nahom Yeshitla</h1>
+        <p class="hero-what">Aircraft maintenance engineering student. He is building an A-10C in CAD, and agents that look at a screen before they touch it.</p>
+      </div>
+      <p class="hero-clock"><b data-clock-time></b> <span class="hero-where">in Addis Ababa.</span> <span data-clock-line>The sun is going down.</span></p>
+      <p class="hero-tilt" id="hero-tilt" hidden></p>
+    </div>
+  </header>
+
+  <section class="thesis" id="thesis" aria-labelledby="thesis-h">
+    <div class="pin">
+      <h2 id="thesis-h" class="vh">Look, then act.</h2>
+      <div class="thesis-copy" data-light-group>
+        <p data-light>Before every move, his desktop agents take a screenshot, read it, decide, act, and then look again.</p>
+        <p data-light>On the flight line the rule is the same: walk round the aircraft before you touch it.</p>
+        <p data-light class="thesis-last">Nahom works that way at every scale.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bench" id="bench" aria-labelledby="bench-h">
+    <div class="bench-pin">
+      <h2 id="bench-h">Since November 2024 Nahom has studied Aircraft Maintenance Engineering at Ethiopian Aviation University. The habit is older than that.</h2>
+      <ul class="objects">
+        <li class="obj">
+          <div class="obj-fig"><svg class="obj-sh" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-arm"/></svg><svg class="obj-me" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-arm" fill="url(#rim)"/></svg></div>
+          <p><b>Second in Africa.</b> Africa Robotics Championship 2023, as vice leader of his VEX team, after years of VEX and Arduino.</p>
+        </li>
+        <li class="obj">
+          <div class="obj-fig"><svg class="obj-sh" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-paper"/></svg><svg class="obj-me" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-paper" fill="url(#rim)"/></svg></div>
+          <p><b>Four years in print.</b> He ran a school print business. Paper, ink, deadlines, customers.</p>
+        </li>
+        <li class="obj">
+          <div class="obj-fig"><svg class="obj-sh" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-dividers"/></svg><svg class="obj-me" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-dividers" fill="url(#rim)"/></svg></div>
+          <p><b>Semifinalist.</b> Ethiopian Mathematical Olympiad, 2021.</p>
+        </li>
+        <li class="obj">
+          <div class="obj-fig"><svg class="obj-sh" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-laptop"/></svg><svg class="obj-me" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-laptop" fill="url(#rim)"/><g class="glow term"><rect class="scr" x="42" y="50" width="136" height="124"/><text x="54" y="78">$ look</text><text x="54" y="98">$ decide</text><text x="54" y="118">$ act</text><text x="54" y="138">$ look again</text><rect x="54" y="149" width="8" height="12"/></g></svg></div>
+          <p><b>Three years of Python,</b> plus HTML, CSS, JavaScript and PHP. His desktop agents are called OpenClaw and Hermes.</p>
+        </li>
+        <li class="obj">
+          <div class="obj-fig"><svg class="obj-sh" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-books"/></svg><svg class="obj-me" viewBox="0 0 220 200" aria-hidden="true"><use href="#o-books" fill="url(#rim)"/><g class="glow spines"><text x="104" y="190" lang="am">አማርኛ</text><text x="113" y="158">English</text><text x="99" y="129" lang="ar">العربية</text></g></svg></div>
+          <p><b>Three languages.</b> Amharic from birth, English at C2, Arabic on the way.</p>
+        </li>
+        <li class="obj obj-plane">
+          <div class="obj-fig"><svg class="obj-sh" viewBox="0 0 1640 460" aria-hidden="true"><use href="#o-plane"/></svg><svg class="obj-me" viewBox="0 0 1640 460" aria-hidden="true"><use href="#o-plane" fill="url(#rim)"/></svg></div>
+          <p><b>And the one he is building now.</b> An A-10C at full scale in CATIA, one component at a time.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="walk" id="walk" aria-labelledby="walk-h">
+    <div class="walk-head">
+      <h2 id="walk-h">Walk round</h2>
+      <p>He models the A-10C to learn how its structure, geometry and systems fit together. The sun is down now. <span class="walk-how">Take the light and check the aircraft the way he would. <span class="if-mouse">Hold the beam on a ring to log the part.</span><span class="if-touch">Tap a ring to log the part.</span></span></p>
+    </div>
+    <div class="walk-stage" id="walk-stage" tabindex="0" role="group" aria-label="A-10C walk round. Move the light over the aircraft with the pointer, a finger, or the arrow keys.">
+      <canvas aria-hidden="true"></canvas>
+      <!-- data-x/y: the part, data-lx/ly: clear ground for its note. Metres from the nose, x to starboard. -->
+      <ol class="walk-parts" id="walk-parts">
+        <li data-x="0" data-y="0.7" data-lx="2.5" data-ly="-0.2"><b>GAU-8/A gun</b><p>The aircraft is designed around it. The nose gear sits off-centre to make room.</p></li>
+        <li data-x="0" data-y="3.4" data-lx="-2.6" data-ly="2.4"><b>Cockpit</b><p>The pilot sits in a titanium tub that is part of the structure.</p></li>
+        <li data-x="-6.4" data-y="7.4" data-lx="-5.3" data-ly="11"><b>Straight wing</b><p>Thick and unswept: lift at low speed, short runways, tight turns.</p></li>
+        <li data-x="2.62" data-y="5.75" data-lx="4.3" data-ly="3.3"><b>Main gear pods</b><p>Retracted, the wheels still stand proud, so a belly landing does less damage.</p></li>
+        <li data-x="1.58" data-y="11" data-lx="4.4" data-ly="11.6"><b>TF34 engines</b><p>Set high, clear of runway debris, with the tail screening their heat.</p></li>
+        <li data-x="-2.87" data-y="15" data-lx="-4.5" data-ly="15.3"><b>Twin fins</b><p>They hide the exhaust and keep it flying if one is lost.</p></li>
+      </ol>
+      <p class="walk-note" id="walk-note" aria-hidden="true"></p>
+      <div class="walk-foot">
+        <p class="walk-done" id="walk-done" hidden>Walk round complete. <span>Now the work can start.</span></p>
+        <p class="walk-count" aria-live="polite"><span id="walk-count">0</span> of 6 checked. <i id="walk-hint">Check them all and morning comes.</i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="close" aria-labelledby="close-h">
+    <div class="close-in">
+      <p class="close-next" data-light>Further up: spacecraft systems, orbital mechanics, and where AI belongs in aerospace. That is where he is looking next.</p>
+      <h2 id="close-h">Have something worth a closer look?</h2>
+      <p class="close-mail"><a href="mailto:nahom.yesh@gmail.com">nahom.yesh@gmail.com</a></p>
+      <p class="close-links"><a href="https://github.com/nah1121">github.com/nah1121</a></p>
+      <p class="close-lang">Write in Amharic or English. Arabic is coming.</p>
+    </div>
+    <footer class="foot">
+      <p><span data-clock-in>Addis Ababa.</span> <span data-clock-line>The sun is going down.</span></p>
+      <p>Nahom Yeshitla, 2026</p>
+    </footer>
+  </section>
+</main>
+</body>
+</html>

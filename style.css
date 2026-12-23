@@ -1,0 +1,19 @@
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin.woff2) format("woff2");font-weight:300 600;font-stretch:62% 125%;font-display:swap}
+*{box-sizing:border-box;margin:0}
+body{font-family:Archivo,system-ui,sans-serif;color:#fff3e4;line-height:1.5;min-height:100vh;
+  background:linear-gradient(#1a1a3c,#3b2352 45%,#8a3a55 82%,#d8694f) #1a1a3c}
+header,main,footer{width:min(100% - 40px,1240px);margin-inline:auto}
+header{padding-block:clamp(48px,9vw,120px) clamp(36px,6vw,72px)}
+h1{font-size:clamp(3rem,10vw,8rem);font-weight:300;font-stretch:122%;line-height:.98;letter-spacing:-.02em}
+header p{margin-top:20px;max-width:44ch;font-size:clamp(1.1rem,1.6vw,1.35rem);font-weight:300}
+main{display:grid;gap:clamp(48px,7vw,104px)}
+.evening{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,3.5vw,56px);align-items:end;color:inherit;text-decoration:none}
+.evening img{display:block;width:100%;height:auto;border-radius:3px;transition:translate .6s cubic-bezier(.2,.7,.1,1)}
+.evening:hover img{translate:0 -8px}
+.words{display:grid;gap:10px;justify-items:start}
+.words strong{font-size:clamp(1.7rem,3vw,2.6rem);font-weight:300;font-stretch:115%;line-height:1.1}
+.words em{font-style:normal;font-weight:500;color:#1a1a3c;background:#ffc27a;border-radius:3px;padding:11px 20px;margin-top:8px;transition:background-color .2s}
+.evening:hover em{background:#fff3e4}
+.evening:focus-visible{outline:2px solid #ffc27a;outline-offset:10px;border-radius:3px}
+footer{padding-block:clamp(56px,8vw,110px) 40px;font-size:.95rem}
+@media (max-width:760px){.evening{grid-template-columns:minmax(0,1fr)}}
